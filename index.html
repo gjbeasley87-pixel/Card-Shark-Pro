@@ -1640,4 +1640,64 @@ function sync(){const expanded=nav.classList.contains('mobileExpanded');item.hid
 new MutationObserver(sync).observe(nav,{attributes:true,attributeFilter:['class']});
 document.getElementById('mobileNavToggle')?.addEventListener('click',()=>requestAnimationFrame(sync));
 sync();
+})();</script><style id="csp183-responsive-nav">
+/* Desktop: original always-visible navigation, no collapsed Menu. */
+@media(min-width:1101px){
+html body #appNav #mobileNavToggle{display:none!important}
+html body #appNav button[data-page]{display:inline-flex!important;position:static!important;visibility:visible!important}
+html body #appNav #csp178AccountMenu{display:inline-flex!important;visibility:visible!important;position:static!important;width:auto!important;max-width:none!important;margin:3px!important}
+}
+/* Portrait: account follows the other expanded menu entries. */
+@media(max-width:1100px) and (orientation:portrait){
+html body #appNav.mobileExpanded #csp178AccountMenu{display:block!important;visibility:visible!important;position:fixed!important;left:110px!important;right:auto!important;width:160px!important;max-width:calc(100vw - 120px)!important;z-index:29010!important}
+}
+</style>
+<script id="csp183-portrait-menu">(function(){
+const nav=document.getElementById('appNav'),item=document.getElementById('csp178AccountMenu');if(!nav||!item)return;
+function sync(){const portrait=window.innerWidth<=1100&&window.innerHeight>=window.innerWidth;
+if(!portrait)return;
+const open=nav.classList.contains('mobileExpanded');item.hidden=!open;if(!open)return;
+const buttons=[...nav.querySelectorAll('button[data-page]')].filter(x=>getComputedStyle(x).display!=='none');
+let bottom=0;for(const b of buttons){const r=b.getBoundingClientRect();bottom=Math.max(bottom,r.bottom)}
+const y=Math.min(Math.max(50,bottom+4),Math.max(50,window.innerHeight-42));
+item.style.setProperty('top',y+'px','important');
+item.style.setProperty('left','110px','important');
+item.style.setProperty('display','block','important');
+}
+document.getElementById('mobileNavToggle')?.addEventListener('click',()=>requestAnimationFrame(sync));
+window.addEventListener('resize',sync);window.addEventListener('orientationchange',()=>setTimeout(sync,150));sync();
+})();</script><style id="csp184-navigation">
+@media(min-width:1101px){
+html body #appNav{display:flex!important;visibility:visible!important;opacity:1!important;height:auto!important;min-height:48px!important;max-height:none!important;position:sticky!important;top:0!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
+html body #appNav button[data-page]{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:static!important;top:auto!important;left:auto!important;right:auto!important;width:auto!important;min-width:70px!important;height:auto!important}
+html body #appNav #csp178AccountMenu{display:inline-flex!important;visibility:visible!important;position:static!important;top:auto!important;left:auto!important;width:auto!important}
+html body #appNav #mobileNavToggle{display:none!important}
+}
+@media(max-width:1100px) and (orientation:portrait){
+html body #appNav.mobileExpanded button[data-page],html body #appNav.mobileExpanded #csp178AccountMenu{position:fixed!important;left:10px!important;right:auto!important;width:min(220px,calc(100vw - 20px))!important;max-width:calc(100vw - 20px)!important;z-index:29012!important;box-sizing:border-box!important}
+}
+</style>
+<script id="csp184-menu-behavior">(function(){
+const nav=document.getElementById('appNav'),toggle=document.getElementById('mobileNavToggle'),info=document.getElementById('tableInfoMenu'),infoToggle=document.getElementById('mobileInfoToggle'),account=document.getElementById('csp178AccountMenu');if(!nav)return;
+function closeNav(){nav.classList.remove('mobileExpanded');toggle?.setAttribute('aria-expanded','false');if(account&&window.innerWidth<=1100)account.hidden=true;}
+function closeInfo(){info?.classList.remove('mobileExpanded');infoToggle?.setAttribute('aria-expanded','false');}
+function layout(){
+ const desktop=window.innerWidth>1100;
+ if(desktop){for(const b of nav.querySelectorAll('button[data-page]')){b.style.removeProperty('display');b.hidden=false;}if(account){account.hidden=false;account.style.removeProperty('display');}return;}
+ const portrait=window.innerHeight>=window.innerWidth;if(!portrait||!nav.classList.contains('mobileExpanded'))return;
+ const r=toggle.getBoundingClientRect(),items=[...nav.querySelectorAll('button[data-page]'),account].filter(Boolean);
+ const h=38,gap=3,available=Math.max(100,window.innerHeight-r.bottom-8),total=items.length*(h+gap);
+ let top=r.bottom+5;const scrollNeeded=total>available;
+ items.forEach((b,i)=>{b.hidden=false;b.style.setProperty('display','block','important');b.style.setProperty('position','fixed','important');b.style.setProperty('top',(top+i*(h+gap))+'px','important');b.style.setProperty('left',Math.max(5,r.left)+'px','important');b.style.setProperty('height',h+'px','important');b.style.setProperty('z-index','29012','important');});
+ if(scrollNeeded){items.forEach((b,i)=>b.style.setProperty('top',(top+i*Math.max(29,available/items.length))+'px','important'));}
+}
+toggle?.addEventListener('click',()=>requestAnimationFrame(layout));
+window.addEventListener('resize',layout);window.addEventListener('orientationchange',()=>setTimeout(layout,120));
+document.addEventListener('pointerdown',e=>{
+ const t=e.target;
+ if(nav.classList.contains('mobileExpanded')&&!toggle?.contains(t)&&!t.closest('#appNav button[data-page]')&&!account?.contains(t))closeNav();
+ if(info?.classList.contains('mobileExpanded')&&!info.contains(t)&&!infoToggle?.contains(t))closeInfo();
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNav();closeInfo();}});
+layout();
 })();</script></html>
