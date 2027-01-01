@@ -1700,4 +1700,26 @@ document.addEventListener('pointerdown',e=>{
 },true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNav();closeInfo();}});
 layout();
+})();</script><style id="csp185-final-nav">
+/* Full browser navigation, no hamburger. */
+@media(min-width:1101px){
+html body #appNav #mobileNavToggle,html body #mobileNavToggle{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;min-width:0!important;max-width:0!important;padding:0!important;margin:0!important;pointer-events:none!important}
+html body #appNav button[data-page]{display:inline-flex!important;visibility:visible!important;opacity:1!important}
+}
+/* Landscape table: expanded navigation sits to the right of the left control rail. */
+@media(max-width:1100px) and (orientation:landscape){
+html body.csp180-table-land #appNav.mobileExpanded button[data-page],html body.csp180-table-land #appNav.mobileExpanded #csp178AccountMenu{position:fixed!important;left:115px!important;right:auto!important;width:160px!important;max-width:calc(100vw - 125px)!important;z-index:29015!important}
+}
+</style>
+<script id="csp185-nav-orientation">(function(){
+const nav=document.getElementById('appNav'),toggle=document.getElementById('mobileNavToggle'),account=document.getElementById('csp178AccountMenu');if(!nav)return;
+function sync(){const desktop=window.innerWidth>1100,land=window.innerWidth>window.innerHeight;
+if(desktop){if(toggle){toggle.hidden=true;toggle.style.setProperty('display','none','important');}for(const b of nav.querySelectorAll('button[data-page]')){b.hidden=false;b.style.setProperty('display','inline-flex','important');}if(account){account.hidden=false;account.style.setProperty('display','inline-flex','important');}return;}
+if(toggle){toggle.hidden=false;toggle.style.removeProperty('display');}
+if(land&&nav.classList.contains('mobileExpanded')){
+const items=[...nav.querySelectorAll('button[data-page]'),account].filter(Boolean);
+items.forEach((b,i)=>{b.hidden=false;b.style.setProperty('position','fixed','important');b.style.setProperty('left','115px','important');b.style.setProperty('top',(6+i*40)+'px','important');b.style.setProperty('width','160px','important');b.style.setProperty('display','block','important');});
+}
+}
+toggle?.addEventListener('click',()=>requestAnimationFrame(sync));window.addEventListener('resize',sync);window.addEventListener('orientationchange',()=>setTimeout(sync,130));sync();
 })();</script></html>
