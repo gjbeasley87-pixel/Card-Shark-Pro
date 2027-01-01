@@ -1618,4 +1618,26 @@ body.csp180-table-land #appNav.mobileExpanded button[data-page],body.csp180-tabl
  menu?.addEventListener('click',()=>requestAnimationFrame(sync));
  window.addEventListener('resize',sync);window.addEventListener('orientationchange',()=>setTimeout(sync,150));sync();
 })();
-</script><script id="csp181-account-placement">(function(){const nav=document.getElementById('appNav'),account=document.getElementById('csp178AccountMenu');if(!nav||!account)return;nav.appendChild(account);function update(){const landscape=window.innerWidth>window.innerHeight&&window.innerWidth<=1100;if(landscape)return;const items=[...nav.querySelectorAll('button[data-page]')];if(items.length){const last=items[items.length-1];const top=last.offsetTop+last.offsetHeight+4;account.style.setProperty('top',top+'px','important')}}document.getElementById('mobileNavToggle')?.addEventListener('click',()=>requestAnimationFrame(update));window.addEventListener('resize',update);update()})();</script></html>
+</script><script id="csp181-account-placement">(function(){const nav=document.getElementById('appNav'),account=document.getElementById('csp178AccountMenu');if(!nav||!account)return;nav.appendChild(account);function update(){const landscape=window.innerWidth>window.innerHeight&&window.innerWidth<=1100;if(landscape)return;const items=[...nav.querySelectorAll('button[data-page]')];if(items.length){const last=items[items.length-1];const top=last.offsetTop+last.offsetHeight+4;account.style.setProperty('top',top+'px','important')}}document.getElementById('mobileNavToggle')?.addEventListener('click',()=>requestAnimationFrame(update));window.addEventListener('resize',update);update()})();</script><style id="csp182-account-only-in-menu">
+/* Remove the old standalone account control on every screen size. */
+html body #cspAccountBar,html body.csp180-other-land #cspAccountBar,html body.csp-entered #cspAccountBar{display:none!important;visibility:hidden!important}
+/* Account item is visible ONLY while Menu is expanded. */
+html body #appNav:not(.mobileExpanded) #csp178AccountMenu{display:none!important;visibility:hidden!important}
+html body #appNav.mobileExpanded #csp178AccountMenu{display:block!important;visibility:visible!important}
+/* Desktop gets the same compact Menu entry point. */
+@media(min-width:1101px){
+html body #appNav #mobileNavToggle{display:inline-flex!important;visibility:visible!important}
+html body #appNav:not(.mobileExpanded) button[data-page]{display:none!important}
+html body #appNav.mobileExpanded button[data-page]{display:inline-flex!important}
+html body #appNav.mobileExpanded #csp178AccountMenu{position:static!important;width:auto!important;max-width:none!important;margin:3px!important;transform:none!important}
+}
+</style>
+<script id="csp182-account-guard">(function(){
+const nav=document.getElementById('appNav'),bar=document.getElementById('cspAccountBar'),item=document.getElementById('csp178AccountMenu');
+if(!nav||!item)return;
+if(bar){bar.hidden=true;bar.style.setProperty('display','none','important');}
+function sync(){const expanded=nav.classList.contains('mobileExpanded');item.hidden=!expanded;item.setAttribute('aria-hidden',String(!expanded));}
+new MutationObserver(sync).observe(nav,{attributes:true,attributeFilter:['class']});
+document.getElementById('mobileNavToggle')?.addEventListener('click',()=>requestAnimationFrame(sync));
+sync();
+})();</script></html>
