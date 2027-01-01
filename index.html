@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Card Shark Pro | Welcome v177</title><style>body{background:#0b211b;color:#edf4ed;font:16px system-ui;margin:0;padding:22px}main{max-width:1050px;margin:auto}h1{color:#f1cd72}section{background:#173c30;border:1px solid #34624b;border-radius:16px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}label{display:block;color:#d4e6db}select,input{display:block;box-sizing:border-box;width:100%;padding:11px;margin-top:7px;background:#0d2c23;color:#fff;border:1px solid #5b856b;border-radius:9px;font:inherit}button:disabled{background:#58635c!important;color:#b4bdb6!important;opacity:.65;cursor:not-allowed;box-shadow:none}button{font:inherit;padding:12px 20px;border:0;border-radius:10px;background:#e4bd63;color:#171b14;cursor:pointer;margin:8px 8px 0 0}.stat{background:#25513d;border-radius:12px;padding:14px}small,.muted{color:#b9d1c3}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid #39644f}tr.active{background:#395c3e}#message{font-weight:bold;color:#f2d98d}
+<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Card Shark Pro | Welcome v178</title><style>body{background:#0b211b;color:#edf4ed;font:16px system-ui;margin:0;padding:22px}main{max-width:1050px;margin:auto}h1{color:#f1cd72}section{background:#173c30;border:1px solid #34624b;border-radius:16px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}label{display:block;color:#d4e6db}select,input{display:block;box-sizing:border-box;width:100%;padding:11px;margin-top:7px;background:#0d2c23;color:#fff;border:1px solid #5b856b;border-radius:9px;font:inherit}button:disabled{background:#58635c!important;color:#b4bdb6!important;opacity:.65;cursor:not-allowed;box-shadow:none}button{font:inherit;padding:12px 20px;border:0;border-radius:10px;background:#e4bd63;color:#171b14;cursor:pointer;margin:8px 8px 0 0}.stat{background:#25513d;border-radius:12px;padding:14px}small,.muted{color:#b9d1c3}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid #39644f}tr.active{background:#395c3e}#message{font-weight:bold;color:#f2d98d}
 #casinoControls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 16px;color:#f3dfab}
 #casinoControls select{width:auto;min-width:110px;margin:0;padding:7px}
 #casinoControls label{display:flex;gap:8px;align-items:center}
@@ -1521,4 +1521,27 @@ try{
  #appPage-table #heroGame #actionControls #raiseSplit #raiseHero{flex:1 1 auto!important;min-width:0!important;width:auto!important;padding:4px 1px!important}
  #appPage-table #heroGame #actionControls #raiseSplit #raiseMenuToggle{flex:0 0 31px!important;width:31px!important;min-width:31px!important;padding:4px 1px!important}
 }
-</style></html>
+</style><style id="csp178-landscape-polish">
+@media (orientation:landscape) and (pointer:coarse) and (max-height:650px){
+ /* Static left-side navigation and betting rail. */
+ #appNav #mobileNavToggle,#appNav #mobileInfoToggle{position:fixed!important;left:5px!important;right:auto!important;transform:none!important;width:101px!important;max-width:101px!important;margin:0!important}
+ #appNav #mobileNavToggle{top:5px!important}
+ #appNav #mobileInfoToggle{top:46px!important}
+ #appNav #tableInfoMenu.mobileExpanded{position:fixed!important;top:46px!important;left:110px!important;right:auto!important;width:min(270px,calc(100vw - 120px))!important;max-height:calc(100dvh - 55px)!important;overflow-y:auto!important;z-index:27002!important}
+ #appNav.mobileExpanded button[data-page]{position:fixed!important;left:110px!important;right:auto!important;width:150px!important;max-width:calc(100vw - 120px)!important;z-index:27003!important}
+ #appNav.mobileExpanded #csp178AccountMenu{display:block!important;position:fixed!important;top:min(calc(100dvh - 45px),300px)!important;left:110px!important;width:150px!important;max-width:calc(100vw - 120px)!important;z-index:27003!important}
+ #cspAccountBar{display:none!important}
+ #casinoTable .seatname{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;word-break:keep-all!important;max-width:100%!important;display:block!important;font-size:clamp(8px,1.4vw,11px)!important;letter-spacing:-.15px!important}
+ #casinoTable .seat{width:clamp(78px,11.5vw,116px)!important}
+}
+#csp178AccountMenu{display:none}
+</style>
+<script id="csp178-account-menu">
+(function(){
+ const nav=document.getElementById('appNav'),existing=document.getElementById('cspSwitchAccount');
+ if(!nav||!existing)return;
+ const option=document.createElement('button');option.id='csp178AccountMenu';option.type='button';option.textContent='Account / Sign Out';
+ option.addEventListener('click',()=>{nav.classList.remove('mobileExpanded');document.getElementById('mobileNavToggle')?.setAttribute('aria-expanded','false');existing.click()});
+ nav.append(option);
+})();
+</script></html>
