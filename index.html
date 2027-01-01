@@ -1584,6 +1584,21 @@ body.csp180-other-land #appNav #tableInfoMenu.mobileExpanded{position:absolute!i
 body.csp180-other-land #appNav.mobileExpanded button[data-page]{position:absolute!important;left:6px!important;right:auto!important;width:170px!important}
 body.csp180-other-land #cspAccountBar{display:block!important}
 </style>
+<style id="csp181-polish">
+/* Account is a navigation choice, never a separate table control. */
+#cspAccountBar,body.csp180-other-land #cspAccountBar{display:none!important}
+#appNav #csp178AccountMenu{display:none!important}
+#appNav.mobileExpanded #csp178AccountMenu{display:block!important;box-sizing:border-box!important;z-index:29006!important}
+/* Expanded table menu starts beside Menu, not beside Fold. */
+body.csp180-table-land #appNav.mobileExpanded button[data-page],body.csp180-table-land #appNav.mobileExpanded #csp178AccountMenu{left:115px!important}
+/* Give the name the timer's former reserved space. Timer floats over it only while active. */
+#casinoTable .seat{position:absolute}
+#casinoTable .seat .seatname{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;padding:0 2px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;word-break:normal!important}
+#casinoTable .seat .aiClock{position:absolute!important;top:0!important;right:0!important;left:auto!important;z-index:24!important;max-width:45%!important;pointer-events:none!important}
+@media(max-width:1100px){#casinoTable .seat .seatname{font-size:clamp(10px,2vw,13px)!important}}
+@media(max-width:1100px) and (orientation:portrait){#appNav.mobileExpanded #csp178AccountMenu{position:absolute!important;left:6px!important;top:auto!important;right:auto!important;width:170px!important}}
+@media(max-width:1100px) and (orientation:landscape){body.csp180-other-land #appNav.mobileExpanded #csp178AccountMenu{position:absolute!important;left:6px!important;right:auto!important;width:170px!important}}
+</style>
 <script id="csp180-nav-controller">
 (function(){
  const nav=document.getElementById('appNav');if(!nav)return;
@@ -1596,11 +1611,11 @@ body.csp180-other-land #cspAccountBar{display:block!important}
  document.body.classList.toggle('csp179-landscape',!!onTable);
  if(!land)return;
  const items=[...nav.querySelectorAll('button[data-page]')];
- items.forEach((button,i)=>{button.style.setProperty('top',onTable?(91+i*40)+'px':(46+i*40)+'px','important')});
- const account=document.getElementById('csp178AccountMenu');if(account){account.style.setProperty('top',(onTable?91:46)+items.length*40+'px','important');account.style.setProperty('display',onTable&&nav.classList.contains('mobileExpanded')?'block':'none','important')}
+ items.forEach((button,i)=>{button.style.setProperty('top',onTable?(6+i*40)+'px':(46+i*40)+'px','important')});
+ const account=document.getElementById('csp178AccountMenu');if(account){account.style.setProperty('top',(onTable?6:46)+items.length*40+'px','important');account.style.setProperty('display',nav.classList.contains('mobileExpanded')?'block':'none','important')}
  }
  const main=document.querySelector('main');if(main){new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:['hidden'],subtree:true})}
  menu?.addEventListener('click',()=>requestAnimationFrame(sync));
  window.addEventListener('resize',sync);window.addEventListener('orientationchange',()=>setTimeout(sync,150));sync();
 })();
-</script></html>
+</script><script id="csp181-account-placement">(function(){const nav=document.getElementById('appNav'),account=document.getElementById('csp178AccountMenu');if(!nav||!account)return;nav.appendChild(account);function update(){const landscape=window.innerWidth>window.innerHeight&&window.innerWidth<=1100;if(landscape)return;const items=[...nav.querySelectorAll('button[data-page]')];if(items.length){const last=items[items.length-1];const top=last.offsetTop+last.offsetHeight+4;account.style.setProperty('top',top+'px','important')}}document.getElementById('mobileNavToggle')?.addEventListener('click',()=>requestAnimationFrame(update));window.addEventListener('resize',update);update()})();</script></html>
