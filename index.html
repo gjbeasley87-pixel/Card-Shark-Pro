@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Card Shark Pro | Welcome v168</title><style>body{background:#0b211b;color:#edf4ed;font:16px system-ui;margin:0;padding:22px}main{max-width:1050px;margin:auto}h1{color:#f1cd72}section{background:#173c30;border:1px solid #34624b;border-radius:16px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}label{display:block;color:#d4e6db}select,input{display:block;box-sizing:border-box;width:100%;padding:11px;margin-top:7px;background:#0d2c23;color:#fff;border:1px solid #5b856b;border-radius:9px;font:inherit}button:disabled{background:#58635c!important;color:#b4bdb6!important;opacity:.65;cursor:not-allowed;box-shadow:none}button{font:inherit;padding:12px 20px;border:0;border-radius:10px;background:#e4bd63;color:#171b14;cursor:pointer;margin:8px 8px 0 0}.stat{background:#25513d;border-radius:12px;padding:14px}small,.muted{color:#b9d1c3}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid #39644f}tr.active{background:#395c3e}#message{font-weight:bold;color:#f2d98d}
+<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Card Shark Pro | Welcome v169</title><style>body{background:#0b211b;color:#edf4ed;font:16px system-ui;margin:0;padding:22px}main{max-width:1050px;margin:auto}h1{color:#f1cd72}section{background:#173c30;border:1px solid #34624b;border-radius:16px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}label{display:block;color:#d4e6db}select,input{display:block;box-sizing:border-box;width:100%;padding:11px;margin-top:7px;background:#0d2c23;color:#fff;border:1px solid #5b856b;border-radius:9px;font:inherit}button:disabled{background:#58635c!important;color:#b4bdb6!important;opacity:.65;cursor:not-allowed;box-shadow:none}button{font:inherit;padding:12px 20px;border:0;border-radius:10px;background:#e4bd63;color:#171b14;cursor:pointer;margin:8px 8px 0 0}.stat{background:#25513d;border-radius:12px;padding:14px}small,.muted{color:#b9d1c3}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid #39644f}tr.active{background:#395c3e}#message{font-weight:bold;color:#f2d98d}
 #casinoControls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 16px;color:#f3dfab}
 #casinoControls select{width:auto;min-width:110px;margin:0;padding:7px}
 #casinoControls label{display:flex;gap:8px;align-items:center}
@@ -443,6 +443,24 @@ html[data-scene="beach"] #casinoTable::before{opacity:.15!important;}
 #raiseMenuDone[hidden]{display:none!important}
 @media (orientation:landscape) and (max-height:650px) and (pointer:coarse){
  #heroGame #actionControls{position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;transform:none!important;}
+}
+
+/* v169: compact mobile navigation and readable information overlay. */
+#mobileNavToggle,#mobileInfoToggle{display:none}
+#tableInfoBackdrop[hidden]{display:none!important}
+#tableInfoBackdrop:not([hidden]){position:fixed!important;inset:0!important;background:rgba(0,0,0,.72)!important;z-index:39000!important}
+body > .tableInfoGroup[open]{position:fixed!important;z-index:40000!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(92vw,680px)!important;max-width:92vw!important;max-height:82dvh!important;overflow-y:auto!important;overscroll-behavior:contain;background:#102d25!important;color:#fff!important;border:2px solid #dfb861!important;border-radius:14px!important;padding:12px!important;box-sizing:border-box!important;box-shadow:0 20px 60px #000e!important}
+body > .tableInfoGroup[open] > summary{position:sticky;top:0;background:#102d25;z-index:2;padding:10px 75px 10px 8px;white-space:normal}
+body > .tableInfoGroup[open] .tableInfoClose{position:sticky!important;top:0!important;float:right!important;z-index:5!important;margin-top:-48px!important}
+@media(max-width:800px){
+ #mobileNavToggle,#mobileInfoToggle{display:block!important;min-height:44px!important;padding:8px 16px!important;background:#d9ad55!important;color:#14251d!important;border-radius:9px!important;font-weight:900!important}
+ #appNav{display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:5px 10px!important;gap:4px!important}
+ #appNav button[data-page]{display:none!important;max-width:none!important}
+ #appNav.mobileExpanded button[data-page]{display:block!important;width:100%!important}
+ #tableInfoMenu{display:none!important;position:relative!important;z-index:auto!important}
+ #tableInfoMenu.mobileExpanded{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+ #tableInfoMenu .tableInfoGroup{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+ #mobileInfoToggle{margin:8px 0!important;width:100%!important}
 }
 </style><style id="csp-v163-mobile-login">
 /* Login is a true top-layer screen, not a section behind table controls. */
@@ -1195,10 +1213,10 @@ refreshMyPresets();
  const sections=[...main.children].filter(x=>x.tagName==='SECTION');
  if(sections.length<6)return;
  const nav=document.createElement('nav');nav.id='appNav';nav.setAttribute('aria-label','Game sections');
- main.parentNode.insertBefore(nav,main);
+ main.parentNode.insertBefore(nav,main);const navToggle=document.createElement('button');navToggle.id='mobileNavToggle';navToggle.type='button';navToggle.textContent='☰ Menu';navToggle.setAttribute('aria-expanded','false');nav.prepend(navToggle);navToggle.addEventListener('click',()=>{const open=nav.classList.toggle('mobileExpanded');navToggle.setAttribute('aria-expanded',String(open))});
  const pages={};for(const [id,title] of [['lobby','Lobby'],['table','Table'],['career','Career'],['achievements','Awards'],['settings','Settings']]){
   const page=document.createElement('div');page.className='appPage';page.id='appPage-'+id;page.hidden=true;main.append(page);pages[id]=page;
-  const button=document.createElement('button');button.type='button';button.textContent=title;button.dataset.page=id;button.addEventListener('click',()=>showPage(id));nav.append(button);
+  const button=document.createElement('button');button.type='button';button.textContent=title;button.dataset.page=id;button.addEventListener('click',()=>{showPage(id);nav.classList.remove('mobileExpanded');navToggle.setAttribute('aria-expanded','false')});nav.append(button);
  }
  sections.slice(0,4).forEach(x=>pages.lobby.append(x));
  const blindSection=sections.find(x=>x.querySelector('#schedule'));
@@ -1237,7 +1255,7 @@ refreshMyPresets();
  // Tournament information is kept alive in the DOM, but tucked into a menu above the felt.
  const director=document.getElementById('director'),heroGame=document.getElementById('heroGame');
  const infoMenu=document.createElement('div');infoMenu.id='tableInfoMenu';
- director.insertBefore(infoMenu,heroGame);
+ director.insertBefore(infoMenu,heroGame);const infoToggle=document.createElement('button');infoToggle.id='mobileInfoToggle';infoToggle.type='button';infoToggle.textContent='☰ Tournament Info';infoToggle.setAttribute('aria-expanded','false');director.insertBefore(infoToggle,infoMenu);infoToggle.addEventListener('click',()=>{const open=infoMenu.classList.toggle('mobileExpanded');infoToggle.setAttribute('aria-expanded',String(open))});
  const makeGroup=(label)=>{const d=document.createElement('details');d.className='tableInfoGroup';const summary=document.createElement('summary');summary.textContent=label;d.append(summary);infoMenu.append(d);return d};
  const standings=makeGroup('🏆 Standings');const results=makeGroup('📊 Results & Performance');
  const progress=makeGroup('⚙️ Tournament Options');const prizes=makeGroup('💰 Prize Pool');
@@ -1270,11 +1288,24 @@ refreshMyPresets();
  // Overlay behavior: no table displacement, one panel at a time, explicit Close.
  const backdrop=document.createElement('div');backdrop.id='tableInfoBackdrop';backdrop.hidden=true;document.body.append(backdrop);
  const groups=[...infoMenu.querySelectorAll('.tableInfoGroup')];
- function closeInfo(){for(const g of groups)g.open=false;backdrop.hidden=true}
+ function closeInfo(){
+  for(const g of groups){g.open=false;if(g.parentElement!==infoMenu)infoMenu.append(g)}
+  backdrop.hidden=true;
+ }
  for(const group of groups){
   const close=document.createElement('button');close.type='button';close.className='tableInfoClose';close.textContent='✕ Close';close.setAttribute('aria-label','Close '+group.querySelector('summary').textContent);
   group.insertBefore(close,group.children[1]||null);close.addEventListener('click',e=>{e.stopPropagation();closeInfo()});
-  group.addEventListener('toggle',()=>{if(group.open){if(group===progress){renderAwardsCollection();renderSceneOptions();}for(const other of groups)if(other!==group)other.open=false;backdrop.hidden=false}else if(!groups.some(x=>x.open))backdrop.hidden=true});
+  group.addEventListener('toggle',()=>{
+   if(group.open){
+    for(const other of groups)if(other!==group){other.open=false;if(other.parentElement!==infoMenu)infoMenu.append(other)}
+    document.body.append(group);
+    if(group===progress){renderAwardsCollection();renderSceneOptions()}
+    backdrop.hidden=false;
+   }else{
+    if(group.parentElement!==infoMenu)infoMenu.append(group);
+    if(!groups.some(x=>x.open))backdrop.hidden=true;
+   }
+  });
  }
  backdrop.addEventListener('click',closeInfo);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
