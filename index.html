@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Card Shark Pro | Version 226</title><style>body{background:#0b211b;color:#edf4ed;font:16px system-ui;margin:0;padding:22px}main{max-width:1050px;margin:auto}h1{color:#f1cd72}section{background:#173c30;border:1px solid #34624b;border-radius:16px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}label{display:block;color:#d4e6db}select,input{display:block;box-sizing:border-box;width:100%;padding:11px;margin-top:7px;background:#0d2c23;color:#fff;border:1px solid #5b856b;border-radius:9px;font:inherit}button:disabled{background:#58635c!important;color:#b4bdb6!important;opacity:.65;cursor:not-allowed;box-shadow:none}button{font:inherit;padding:12px 20px;border:0;border-radius:10px;background:#e4bd63;color:#171b14;cursor:pointer;margin:8px 8px 0 0}.stat{background:#25513d;border-radius:12px;padding:14px}small,.muted{color:#b9d1c3}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid #39644f}tr.active{background:#395c3e}#message{font-weight:bold;color:#f2d98d}
+<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Card Shark Pro | Version 228</title><style>body{background:#0b211b;color:#edf4ed;font:16px system-ui;margin:0;padding:22px}main{max-width:1050px;margin:auto}h1{color:#f1cd72}section{background:#173c30;border:1px solid #34624b;border-radius:16px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}label{display:block;color:#d4e6db}select,input{display:block;box-sizing:border-box;width:100%;padding:11px;margin-top:7px;background:#0d2c23;color:#fff;border:1px solid #5b856b;border-radius:9px;font:inherit}button:disabled{background:#58635c!important;color:#b4bdb6!important;opacity:.65;cursor:not-allowed;box-shadow:none}button{font:inherit;padding:12px 20px;border:0;border-radius:10px;background:#e4bd63;color:#171b14;cursor:pointer;margin:8px 8px 0 0}.stat{background:#25513d;border-radius:12px;padding:14px}small,.muted{color:#b9d1c3}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid #39644f}tr.active{background:#395c3e}#message{font-weight:bold;color:#f2d98d}
 #casinoControls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 16px;color:#f3dfab}
 #casinoControls select{width:auto;min-width:110px;margin:0;padding:7px}
 #casinoControls label{display:flex;gap:8px;align-items:center}
@@ -654,6 +654,13 @@ function refreshCasino(){const h=pending,t=tournament,table=t?.tables?.find(x=>x
  seat.innerHTML='<div class="seatname"></div><span class="dealerChip" hidden>D</span><span class="blindChip sb" hidden>SB</span><span class="blindChip bb" hidden>BB</span><div class="miniStack"></div><div class="chipsBalance"></div><div class="shownHole"></div><div class="streetWager" hidden></div><div class="bustedBanner" hidden>BUSTED</div><div class="checkBadge" hidden>CHECK</div><div class="aiClock" hidden><span class="aiSeconds">15s</span><div class="aiClockTrack"><div class="aiClockFill"></div></div></div>';
  if(!p)seat.querySelector('.seatname').textContent='EMPTY SEAT';ring.appendChild(seat)}}
  if(headsUp){const duel=inHandDuel?h.participants:(finalDuelSnapshot?.length===2?finalDuelSnapshot:players.filter(p=>p.chips>0));for(const p of duel){const seat=ring.querySelector('[data-id="'+p.id+'"]');if(seat){seat.style.left='50%';seat.style.top=(duel.some(x=>x.id===0)?p.id===0:p.id===duel[0].id)?'89%':'11%';}}}else{for(let i=0;i<capacity;i++){const seat=ring.querySelector('[data-id="'+(positions[i]?.id??'empty-'+i)+'"]');if(seat){const a=Math.PI*2*i/capacity+Math.PI/2;seat.style.left=(50+40*Math.cos(a))+'%';seat.style.top=(50+40*Math.sin(a))+'%';}}}
+ // Mobile: give the two AI seats flanking the hero a little more room.
+ if(!headsUp&&capacity>=3&&window.matchMedia('(max-width:800px)').matches){
+  const leftSeat=ring.querySelector('[data-id="'+(positions[1]?.id??'empty-1')+'"]');
+  const rightSeat=ring.querySelector('[data-id="'+(positions[capacity-1]?.id??'empty-'+(capacity-1))+'"]');
+  if(leftSeat){leftSeat.style.left='calc('+leftSeat.style.left+' - 5px)';leftSeat.style.top='calc('+leftSeat.style.top+' + 4px)';}
+  if(rightSeat){rightSeat.style.left='calc('+rightSeat.style.left+' + 5px)';rightSeat.style.top='calc('+rightSeat.style.top+' + 4px)';}
+ }
    // In portrait PLO5, shift lower side profiles outward so five-card spreads do not cover labels or wagers.
    for(const seat of ring.querySelectorAll('.seat')){
      seat.classList.remove('plo5SideLeft','plo5SideRight');
@@ -1764,7 +1771,7 @@ html body #appNav button[data-page],html body #appNav #csp178AccountMenu{positio
 body.csp189Limit #raiseSplit{display:block!important;position:relative!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow:visible!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 body.csp189Limit #raiseHero{display:block!important;position:static!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;margin:0!important;flex:none!important;white-space:normal!important;overflow:visible!important;transform:none!important}
 body.csp189Limit #raiseMenuToggle,body.csp189Limit #raiseMenu{display:none!important}
-</style><style>#raiseMenuOptions button[hidden]{display:none!important}</style><style id="cspVersionStyle">#cspVersionBadge{position:fixed;right:8px;bottom:8px;z-index:2147483000;background:rgba(9,23,32,.84);color:#f5d785;border:1px solid rgba(245,215,133,.55);border-radius:9px;padding:4px 8px;font:600 11px/1.2 system-ui,sans-serif;pointer-events:none;box-shadow:0 2px 8px #0005}@media(max-width:700px){#cspVersionBadge{right:4px;bottom:4px;font-size:10px;padding:3px 6px}}</style><div id="cspVersionBadge" aria-label="Game version 226">Card Shark Pro · v226</div><style id="csp202PortraitSpacing">@media (max-width:700px) and (orientation:portrait){#casinoTable #seatRing .seat.plo5SideLeft{translate:0 0!important}#casinoTable #seatRing .seat.plo5SideRight{translate:0 0!important}}</style><script>
+</style><style>#raiseMenuOptions button[hidden]{display:none!important}</style><style id="cspVersionStyle">#cspVersionBadge{position:fixed;right:8px;bottom:8px;z-index:2147483000;background:rgba(9,23,32,.84);color:#f5d785;border:1px solid rgba(245,215,133,.55);border-radius:9px;padding:4px 8px;font:600 11px/1.2 system-ui,sans-serif;pointer-events:none;box-shadow:0 2px 8px #0005}@media(max-width:700px){#cspVersionBadge{right:4px;bottom:4px;font-size:10px;padding:3px 6px}}</style><div id="cspVersionBadge" aria-label="Game version 228">Card Shark Pro · v228</div><style id="csp202PortraitSpacing">@media (max-width:700px) and (orientation:portrait){#casinoTable #seatRing .seat.plo5SideLeft{translate:0 0!important}#casinoTable #seatRing .seat.plo5SideRight{translate:0 0!important}}</style><script>
 (function(){
 const game=document.getElementById('csp187Game'),seats=document.getElementById('seats');
 if(!game||!seats)return;
@@ -1801,13 +1808,21 @@ game.addEventListener('change',sync);document.addEventListener('click',e=>{if(e.
  padding:2px 3px!important;
 }
 /* Preserve 26px ordinary balances; scale long tournament totals only. */
-#casinoTable #seatRing .seat .chipsBalance.largeBalance{
+#pokerPage #casinoTable #seatRing .seat .chipsBalance.largeBalance{
  font-size:clamp(11px,1.5vw,15px)!important;
  letter-spacing:-.35px!important;
  width:100%!important;max-width:100%!important;
  text-align:center!important;white-space:nowrap!important;
  font-variant-numeric:tabular-nums!important;
 }
-@media(max-width:800px){#casinoTable #seatRing .seat .chipsBalance.largeBalance{font-size:12px!important;letter-spacing:-.5px!important}}
+@media(max-width:800px){#pokerPage #casinoTable #seatRing .seat .chipsBalance.largeBalance{font-size:12px!important;letter-spacing:-.5px!important}}
+</style>
+<style id="csp228MobileTableOnly">
+@media(max-width:800px){
+ /* A modest reduction, retaining centered high-contrast totals. */
+ #pokerPage #casinoTable #seatRing .seat .chipsBalance:not(.largeBalance){font-size:23px!important;letter-spacing:-.3px!important;}
+ #pokerPage #casinoTable #seatRing .seat .chipsBalance.largeBalance{font-size:11px!important;letter-spacing:-.65px!important;}
+ #pokerPage #casinoTable #seatRing .seat .chipsBalance{max-width:100%!important;text-align:center!important;}
+}
 </style>
 </html>
