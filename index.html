@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Card Shark Pro | Version 241</title><style>body{background:#0b211b;color:#edf4ed;font:16px system-ui;margin:0;padding:22px}main{max-width:1050px;margin:auto}h1{color:#f1cd72}section{background:#173c30;border:1px solid #34624b;border-radius:16px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}label{display:block;color:#d4e6db}select,input{display:block;box-sizing:border-box;width:100%;padding:11px;margin-top:7px;background:#0d2c23;color:#fff;border:1px solid #5b856b;border-radius:9px;font:inherit}button:disabled{background:#58635c!important;color:#b4bdb6!important;opacity:.65;cursor:not-allowed;box-shadow:none}button{font:inherit;padding:12px 20px;border:0;border-radius:10px;background:#e4bd63;color:#171b14;cursor:pointer;margin:8px 8px 0 0}.stat{background:#25513d;border-radius:12px;padding:14px}small,.muted{color:#b9d1c3}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid #39644f}tr.active{background:#395c3e}#message{font-weight:bold;color:#f2d98d}
+<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Card Shark Pro | Version 242</title><style>body{background:#0b211b;color:#edf4ed;font:16px system-ui;margin:0;padding:22px}main{max-width:1050px;margin:auto}h1{color:#f1cd72}section{background:#173c30;border:1px solid #34624b;border-radius:16px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}label{display:block;color:#d4e6db}select,input{display:block;box-sizing:border-box;width:100%;padding:11px;margin-top:7px;background:#0d2c23;color:#fff;border:1px solid #5b856b;border-radius:9px;font:inherit}button:disabled{background:#58635c!important;color:#b4bdb6!important;opacity:.65;cursor:not-allowed;box-shadow:none}button{font:inherit;padding:12px 20px;border:0;border-radius:10px;background:#e4bd63;color:#171b14;cursor:pointer;margin:8px 8px 0 0}.stat{background:#25513d;border-radius:12px;padding:14px}small,.muted{color:#b9d1c3}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid #39644f}tr.active{background:#395c3e}#message{font-weight:bold;color:#f2d98d}
 #casinoControls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 16px;color:#f3dfab}
 #casinoControls select{width:auto;min-width:110px;margin:0;padding:7px}
 #casinoControls label{display:flex;gap:8px;align-items:center}
@@ -1021,7 +1021,42 @@ function balanceTournament(){
  t.tables=groups;if(previous.length&&t.field[0].chips>0&&heroOldTable&&heroOldTable!==t.field[0].table)showFinalMilestone('NEW TABLE · TABLE '+t.field[0].table);
 }
 function weightedWinner(ps){const weights=ps.map(p=>p.ai?(0.8+p.ai.aggression*.2+p.ai.tight*.12):1),sum=weights.reduce((a,b)=>a+b,0);let r=Math.random()*sum;for(let i=0;i<weights.length;i++){r-=weights[i];if(r<=0)return i}return ps.length-1}
-function advanceTournament(skipTableId=null){const t=tournament;if(!t||t.finished)return;recordEliminations();let alive=t.field.filter(p=>p.chips>0);if(alive.length<=1){finalizeTournament();updateDirector();return;}t.round++;t.minute++;t.level=1+Math.floor((t.minute-1)/t.config.duration);const idx=Math.min(ladder.length-1,t.config.opening+t.level-1),[sb,bb]=ladder[idx],ante=anteValue(bb,t.config.ante,t.level);for(const table of t.tables){if(table.id===skipTableId)continue;let ps=table.players.filter(p=>p.chips>0);if(ps.length<2)continue;let shuffled=[...ps];for(let k=shuffled.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[j]]=[shuffled[j],shuffled[k]]}let a=shuffled[0],b=shuffled[1],pot=0;for(let p of ps){let due=(t.config.ante==='individual'?ante:t.config.ante==='bb'&&p===b?ante:0)+(p===a?sb:0)+(p===b?bb:0);let paid=Math.min(p.chips,due);p.chips-=paid;pot+=paid}let wager=Math.min(a.chips,b.chips,Math.max(bb,Math.floor(bb*(1+Math.random()*3))));a.chips-=wager;b.chips-=wager;pot+=2*wager;const winner=shuffled[weightedWinner(shuffled)];winner.chips+=pot;for(const loser of ps){if(loser.chips===0){loser.eliminatedBy=winner.name;}if(loser.chips===0&&loser.id===spectatorFollowId){spectatorFollowId=winner.id;spectatorTableId=winner.table;}}}recordEliminations();balanceTournament();finalizeTournament();updatePrizeMilestones();if(!pending&&!fastFinishing)refreshCasino();for(const p of t.field)p.peak=Math.max(p.peak,p.chips);if(!fastFinishing)updateDirector()}
+/* v242: lightweight multiway background poker, one abstract hand per table/round. */
+function csp242BackgroundHand(table,sb,bb,ante,t){
+ const ps=table.players.filter(p=>p.chips>0);if(ps.length<2)return;
+ const order=[...ps];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ const small=order[0],big=order[1],paid=new Map(ps.map(p=>[p,0]));let pot=0;
+ function contribute(p,n){const amount=Math.min(p.chips,Math.max(0,Math.floor(n)));p.chips-=amount;pot+=amount;paid.set(p,paid.get(p)+amount);return amount}
+ for(const p of ps){contribute(p,(t.config.ante==='individual'?ante:t.config.ante==='bb'&&p===big?ante:0)+(p===small?sb:0)+(p===big?bb:0))}
+ // A compact action model: variable participation, personalities, occasional large pots.
+ const aggression=p=>Math.max(.15,Math.min(2.5,Number(p.ai?.aggression)||1));
+ const tightness=p=>Math.max(.15,Math.min(2.5,Number(p.ai?.tight)||1));
+ const contenders=[big,small];
+ for(const p of order.slice(2)){
+  const chance=Math.max(.17,Math.min(.78,.58+.12*(aggression(p)-1)-.16*(tightness(p)-1)));
+  if(p.chips>0&&Math.random()<chance)contenders.push(p);
+ }
+ // Sometimes blinds fold, but no pot is awarded to a player who never contested it.
+ const active=contenders.filter(p=>p.chips>0||paid.get(p)>0);
+ if(!active.length)return;
+ const raise=active.some(p=>Math.random()<.13*aggression(p));
+ const allIn=Math.random()<.035;
+ const multiplier=allIn?8+Math.random()*14:raise?2.5+Math.random()*5:.5+Math.random()*2;
+ const target=Math.max(bb,Math.floor(bb*multiplier));
+ // All contenders invest an equal *additional* effective amount, avoiding phantom side pots.
+ const able=active.filter(p=>p.chips>0);
+ const effective=able.length?Math.min(target,...able.map(p=>p.chips)):0;
+ for(const p of able)contribute(p,effective);
+ // Winner selection reflects personalities and participation, not a guaranteed favorite.
+ const weights=active.map(p=>Math.max(.1,.75+.2*aggression(p)+.1*(2-tightness(p)))*(.7+Math.random()*.6));
+ let roll=Math.random()*weights.reduce((x,y)=>x+y,0),winner=active[active.length-1];
+ for(let i=0;i<active.length;i++){roll-=weights[i];if(roll<=0){winner=active[i];break}}
+ winner.chips+=pot;
+ for(const p of ps){if(p.chips===0){p.eliminatedBy=winner.name;if(p.id===spectatorFollowId){spectatorFollowId=winner.id;spectatorTableId=winner.table}}}
+}
+function advanceTournament(skipTableId=null){const t=tournament;if(!t||t.finished)return;recordEliminations();const alive=t.field.filter(p=>p.chips>0);if(alive.length<=1){finalizeTournament();updateDirector();return;}t.round++;t.minute++;t.level=1+Math.floor((t.minute-1)/t.config.duration);const idx=Math.min(ladder.length-1,t.config.opening+t.level-1),[sb,bb]=ladder[idx],ante=anteValue(bb,t.config.ante,t.level);
+ for(const table of t.tables){if(table.id!==skipTableId)csp242BackgroundHand(table,sb,bb,ante,t)}
+ recordEliminations();balanceTournament();finalizeTournament();updatePrizeMilestones();if(!pending&&!fastFinishing)refreshCasino();for(const p of t.field)p.peak=Math.max(p.peak,p.chips);if(!fastFinishing)updateDirector()}
 function recordEliminations(){const t=tournament;if(!t)return;for(const p of t.field){if(p.chips<=0&&!t.eliminated.includes(p)){p.chips=0;p.eliminatedRound=t.round;t.eliminated.push(p)}}}
 function finalizeTournament(){stopSpectatorPlay();const t=tournament;if(!t||t.finished)return;const alive=t.field.filter(p=>p.chips>0);if(alive.length!==1)return;recordEliminations();t.finished=true;$('recordTournament').hidden=false;$('end').hidden=true;const champion=alive[0];$('handStatus').textContent='🏆 TOURNAMENT CHAMPION: '+champion.name+'!';$('tableWinner').textContent='🏆 '+champion.name+(champion.id===0?' WIN THE TOURNAMENT!':' WINS THE TOURNAMENT!');$('message').textContent='Tournament complete · Champion: '+champion.name;$('dealHero').disabled=true;$('advance').disabled=true;$('advance20').disabled=true;$('finishTournament').hidden=true;setActions(false)}
 function exportResultsCSV(){if(!tournament)return;const t=tournament,alive=t.field.filter(p=>p.chips>0).sort((a,b)=>b.chips-a.chips),ordered=[...alive,...[...t.eliminated].reverse()];const lines=[['Position','Player','Chips','Status','Eliminated Round','Peak Stack'],...ordered.map((p,i)=>[i+1,p.name,p.chips,t.finished&&p.chips>0?'Champion':p.chips>0?'Playing':'Eliminated',p.eliminatedRound??'',p.peak])];const csv=lines.map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='poker_tournament_results_v29.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -1796,7 +1831,7 @@ html body #appNav button[data-page],html body #appNav #csp178AccountMenu{positio
 body.csp189Limit #raiseSplit{display:block!important;position:relative!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow:visible!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 body.csp189Limit #raiseHero{display:block!important;position:static!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;margin:0!important;flex:none!important;white-space:normal!important;overflow:visible!important;transform:none!important}
 body.csp189Limit #raiseMenuToggle,body.csp189Limit #raiseMenu{display:none!important}
-</style><style>#raiseMenuOptions button[hidden]{display:none!important}</style><style id="cspVersionStyle">#cspVersionBadge{position:fixed;right:8px;bottom:8px;z-index:2147483000;background:rgba(9,23,32,.84);color:#f5d785;border:1px solid rgba(245,215,133,.55);border-radius:9px;padding:4px 8px;font:600 11px/1.2 system-ui,sans-serif;pointer-events:none;box-shadow:0 2px 8px #0005}@media(max-width:700px){#cspVersionBadge{right:4px;bottom:4px;font-size:10px;padding:3px 6px}}</style><div id="cspVersionBadge" aria-label="Game version 241">Card Shark Pro · v241</div><style id="csp202PortraitSpacing">@media (max-width:700px) and (orientation:portrait){#casinoTable #seatRing .seat.plo5SideLeft{translate:0 0!important}#casinoTable #seatRing .seat.plo5SideRight{translate:0 0!important}}</style><script>
+</style><style>#raiseMenuOptions button[hidden]{display:none!important}</style><style id="cspVersionStyle">#cspVersionBadge{position:fixed;right:8px;bottom:8px;z-index:2147483000;background:rgba(9,23,32,.84);color:#f5d785;border:1px solid rgba(245,215,133,.55);border-radius:9px;padding:4px 8px;font:600 11px/1.2 system-ui,sans-serif;pointer-events:none;box-shadow:0 2px 8px #0005}@media(max-width:700px){#cspVersionBadge{right:4px;bottom:4px;font-size:10px;padding:3px 6px}}</style><div id="cspVersionBadge" aria-label="Game version 242">Card Shark Pro · v242</div><style id="csp202PortraitSpacing">@media (max-width:700px) and (orientation:portrait){#casinoTable #seatRing .seat.plo5SideLeft{translate:0 0!important}#casinoTable #seatRing .seat.plo5SideRight{translate:0 0!important}}</style><script>
 (function(){
 const game=document.getElementById('csp187Game'),seats=document.getElementById('seats');
 if(!game||!seats)return;
