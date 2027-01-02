@@ -1569,6 +1569,7 @@ function showWelcome(){document.body.classList.remove('csp-entered');document.ge
 function show(session){
  const user=session?.user;
  if(user)enterGame();
+ window.csp247Identity=user?(user.email||user.id):'Guest';document.dispatchEvent(new Event('csp247AuthChanged'));
  $('cspGuest').hidden=!!user;$('cspSignedIn').hidden=!user;
  $('cspIdentity').textContent=user?'Signed in: '+(user.email||user.id):'';
  status(user?'Account connected. Career data and tournament saves are still local to this browser.':'Guest mode available. Sign in to test your account.');
@@ -1581,7 +1582,7 @@ try{
  client.auth.onAuthStateChange((_event,session)=>show(session));
  client.auth.getSession().then(({data,error})=>error?errorMessage(error):show(data.session)).catch(errorMessage);
 }catch(err){errorMessage(err);$('cspGoogle').disabled=true;$('cspLogin').disabled=true;$('cspSignup').disabled=true;$('cspReset').disabled=true;}
- $('cspGuestButton').addEventListener('click',()=>{status('Guest mode: local saves only.');enterGame();});
+ $('cspGuestButton').addEventListener('click',()=>{status('Guest mode: local saves only.');window.csp247Identity='Guest';document.dispatchEvent(new Event('csp247AuthChanged'));enterGame();});
  document.getElementById('cspSwitchAccount').addEventListener('click',()=>{showWelcome();});
  $('cspGoogle').addEventListener('click',async()=>{if(!client)return;status('Opening Google sign-in…');try{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:RETURN_URL}});if(error)errorMessage(error)}catch(e){errorMessage(e)}});
  $('cspEmailForm').addEventListener('submit',async e=>{e.preventDefault();if(!client)return;status('Signing in…');try{const {error}=await client.auth.signInWithPassword({email:$('cspEmail').value.trim(),password:$('cspPassword').value});if(error)errorMessage(error)}catch(err){errorMessage(err)}});
@@ -1852,7 +1853,7 @@ html body #appNav button[data-page],html body #appNav #csp178AccountMenu{positio
 body.csp189Limit #raiseSplit{display:block!important;position:relative!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow:visible!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 body.csp189Limit #raiseHero{display:block!important;position:static!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;margin:0!important;flex:none!important;white-space:normal!important;overflow:visible!important;transform:none!important}
 body.csp189Limit #raiseMenuToggle,body.csp189Limit #raiseMenu{display:none!important}
-</style><style>#raiseMenuOptions button[hidden]{display:none!important}</style><style id="cspVersionStyle">#cspVersionBadge{position:fixed;right:8px;bottom:8px;z-index:2147483000;background:rgba(9,23,32,.84);color:#f5d785;border:1px solid rgba(245,215,133,.55);border-radius:9px;padding:4px 8px;font:600 11px/1.2 system-ui,sans-serif;pointer-events:none;box-shadow:0 2px 8px #0005}@media(max-width:700px){#cspVersionBadge{right:4px;bottom:4px;font-size:10px;padding:3px 6px}}</style><div id="cspVersionBadge" aria-label="Game version 246">Card Shark Pro · v246</div><style id="csp202PortraitSpacing">@media (max-width:700px) and (orientation:portrait){#casinoTable #seatRing .seat.plo5SideLeft{translate:0 0!important}#casinoTable #seatRing .seat.plo5SideRight{translate:0 0!important}}</style><script>
+</style><style>#raiseMenuOptions button[hidden]{display:none!important}</style><style id="cspVersionStyle">#cspVersionBadge{position:fixed;right:8px;bottom:8px;z-index:2147483000;background:rgba(9,23,32,.84);color:#f5d785;border:1px solid rgba(245,215,133,.55);border-radius:9px;padding:4px 8px;font:600 11px/1.2 system-ui,sans-serif;pointer-events:none;box-shadow:0 2px 8px #0005}@media(max-width:700px){#cspVersionBadge{right:4px;bottom:4px;font-size:10px;padding:3px 6px}}</style><div id="cspVersionBadge" aria-label="Game version 246">Card Shark Pro · v248</div><style id="csp202PortraitSpacing">@media (max-width:700px) and (orientation:portrait){#casinoTable #seatRing .seat.plo5SideLeft{translate:0 0!important}#casinoTable #seatRing .seat.plo5SideRight{translate:0 0!important}}</style><script>
 (function(){
 const game=document.getElementById('csp187Game'),seats=document.getElementById('seats');
 if(!game||!seats)return;
@@ -1999,4 +2000,33 @@ game.addEventListener('change',sync);document.addEventListener('click',e=>{if(e.
 #heroGame #actionControls > #timeBank,body > #timeBank.csp245Portaled{background:#214b65!important;color:#f3faff!important;border:1px solid #6aabd0!important;box-shadow:0 1px 5px #0005!important;}
 #heroGame #actionControls > #timeBank:disabled,body > #timeBank.csp245Portaled:disabled{background:#214b65!important;color:#f3faff!important;opacity:.45!important;filter:grayscale(.55)!important;}
 body > #timeBank.csp245Portaled.csp246OffTable{display:none!important;visibility:hidden!important;pointer-events:none!important;}
-</style></html>
+</style>
+<style id="csp247Styles">
+#csp247LoginLabel{display:inline-flex;align-items:center;font-size:11px;color:#f3d88b;padding:2px 6px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body:has(#tableInfoMenu .tableInfoGroup[open]) > #timeBank.csp245Portaled,
+body:has(#tableInfoBackdrop:not([hidden])) > #timeBank.csp245Portaled{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
+<script id="csp247Script">(()=>{
+ const nav=document.getElementById('appNav');if(!nav)return;
+ const label=document.createElement('span');label.id='csp247LoginLabel';label.setAttribute('aria-live','polite');
+ const btn=document.getElementById('csp240DesktopAccount')||document.getElementById('csp178AccountMenu');
+ if(btn)btn.insertAdjacentElement('afterend',label);else nav.appendChild(label);
+ function refresh(){label.textContent='Logged in as - '+(window.csp247Identity||'Guest')}
+ document.addEventListener('csp247AuthChanged',refresh);refresh();
+ const bank=document.getElementById('timeBank'),menu=document.getElementById('tableInfoMenu'),backdrop=document.getElementById('tableInfoBackdrop');
+ if(!bank||!menu)return;
+ function sync(){const opened=!!menu.querySelector('.tableInfoGroup[open]')||(backdrop&&!backdrop.hidden);bank.classList.toggle('csp247InfoOpen',!!opened)}
+ new MutationObserver(sync).observe(menu,{attributes:true,subtree:true,attributeFilter:['open']});
+ if(backdrop)new MutationObserver(sync).observe(backdrop,{attributes:true,attributeFilter:['hidden']});sync();
+})();</script>
+<style>body > #timeBank.csp245Portaled.csp247InfoOpen{display:none!important;visibility:hidden!important;pointer-events:none!important}</style>
+<style id="csp248FinishFix">
+body.csp248Finished #heroGame #actionControls{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body.csp248Finished > #timeBank.csp245Portaled{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body.csp248Finished #recordTournament{position:relative!important;z-index:31010!important;pointer-events:auto!important}
+body.csp248Finished #championCelebration,body.csp248Finished #simulationChampion{z-index:31000!important}
+</style><script id="csp248FinishScript">(()=>{
+ const record=document.getElementById('recordTournament');if(!record)return;
+ const sync=()=>document.body.classList.toggle('csp248Finished',!record.hidden);
+ new MutationObserver(sync).observe(record,{attributes:true,attributeFilter:['hidden']});sync();
+})();</script></html>
