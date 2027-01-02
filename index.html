@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Card Shark Pro | Version 234</title><style>body{background:#0b211b;color:#edf4ed;font:16px system-ui;margin:0;padding:22px}main{max-width:1050px;margin:auto}h1{color:#f1cd72}section{background:#173c30;border:1px solid #34624b;border-radius:16px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}label{display:block;color:#d4e6db}select,input{display:block;box-sizing:border-box;width:100%;padding:11px;margin-top:7px;background:#0d2c23;color:#fff;border:1px solid #5b856b;border-radius:9px;font:inherit}button:disabled{background:#58635c!important;color:#b4bdb6!important;opacity:.65;cursor:not-allowed;box-shadow:none}button{font:inherit;padding:12px 20px;border:0;border-radius:10px;background:#e4bd63;color:#171b14;cursor:pointer;margin:8px 8px 0 0}.stat{background:#25513d;border-radius:12px;padding:14px}small,.muted{color:#b9d1c3}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid #39644f}tr.active{background:#395c3e}#message{font-weight:bold;color:#f2d98d}
+<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Card Shark Pro | Version 235</title><style>body{background:#0b211b;color:#edf4ed;font:16px system-ui;margin:0;padding:22px}main{max-width:1050px;margin:auto}h1{color:#f1cd72}section{background:#173c30;border:1px solid #34624b;border-radius:16px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}label{display:block;color:#d4e6db}select,input{display:block;box-sizing:border-box;width:100%;padding:11px;margin-top:7px;background:#0d2c23;color:#fff;border:1px solid #5b856b;border-radius:9px;font:inherit}button:disabled{background:#58635c!important;color:#b4bdb6!important;opacity:.65;cursor:not-allowed;box-shadow:none}button{font:inherit;padding:12px 20px;border:0;border-radius:10px;background:#e4bd63;color:#171b14;cursor:pointer;margin:8px 8px 0 0}.stat{background:#25513d;border-radius:12px;padding:14px}small,.muted{color:#b9d1c3}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid #39644f}tr.active{background:#395c3e}#message{font-weight:bold;color:#f2d98d}
 #casinoControls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 16px;color:#f3dfab}
 #casinoControls select{width:auto;min-width:110px;margin:0;padding:7px}
 #casinoControls label{display:flex;gap:8px;align-items:center}
@@ -142,12 +142,12 @@ html{overflow-x:hidden}body{box-sizing:border-box}main{width:100%;box-sizing:bor
 /* Do not draw the hero's cards twice at the profile. */
 #casinoTable #seatRing .seat.hero .shownHole{display:none!important}
 /* V88: place hero committed wager at upper-left edge of profile, clear of hole cards */
-#casinoTable #seatRing .seat.hero .streetWager{left:0!important;top:0!important;transform:translate(-94%,-35%)!important;z-index:130!important;max-width:none!important;width:max-content!important;min-width:max-content!important;box-sizing:border-box!important;white-space:nowrap!important;overflow:visible!important;padding:4px 10px!important}
-@media(max-width:720px){#casinoTable #seatRing .seat.hero .streetWager{transform:translate(-68%,-30%)!important;font-size:10px!important}}
+
+
 /* V90 wager pill: intrinsic sizing includes chip icon and amount */
-#casinoTable #seatRing .seat.hero .streetWager{left:-12px!important;top:0!important;transform:translate(-100%,-35%)!important;display:inline-flex!important;align-items:center!important;gap:5px!important;width:fit-content!important;min-width:max-content!important;max-width:unset!important;overflow:visible!important;white-space:nowrap!important;padding:6px 14px!important;line-height:1.25!important;box-sizing:content-box!important}
+
 #casinoTable #seatRing .seat.hero .streetWager::before{flex:0 0 9px!important;margin-right:0!important}
-@media(max-width:720px){#casinoTable #seatRing .seat.hero .streetWager{left:-5px!important;transform:translate(-100%,-30%)!important;padding:5px 9px!important}}
+
 #casinoTable #seatRing .seat.hero .streetWager[hidden]{display:none!important}
 #checkHero:disabled{opacity:.38!important;filter:grayscale(1)!important;cursor:not-allowed!important;box-shadow:none!important}
 .leaderboardPanel{margin:18px 0;padding:14px;border:1px solid #a17a39;border-radius:12px;background:#14291f}.leaderboardPanel table{width:100%;font-size:13px}.leaderboardPanel th,.leaderboardPanel td{padding:7px;text-align:left}.leaderboardPanel #careerLeaderboard{overflow-x:auto}
@@ -462,7 +462,13 @@ body > .tableInfoGroup[open] .tableInfoClose{position:sticky!important;top:0!imp
  #tableInfoMenu .tableInfoGroup{width:100%!important;max-width:none!important;box-sizing:border-box!important}
  #mobileInfoToggle{margin:8px 0!important;width:100%!important}
 }
-</style><style id="csp-v163-mobile-login">
+<style id="csp233WagerPosition">
+/* Dedicated committed-to-pot badge, anchored to the top of each player profile. */
+#casinoTable #seatRing .seat .streetWager,
+#casinoTable #seatRing .seat .streetWager[hidden]{display:none!important}
+#casinoTable #seatRing .seat .checkBadge{z-index:110!important}
+@media(max-width:720px){#casinoTable #seatRing .seat .streetWager,}
+</style></style><style id="csp-v163-mobile-login">
 /* Login is a true top-layer screen, not a section behind table controls. */
 body:not(.csp-entered) #cspAuth{
  position:fixed!important;inset:0!important;z-index:60000!important;
@@ -1771,7 +1777,7 @@ html body #appNav button[data-page],html body #appNav #csp178AccountMenu{positio
 body.csp189Limit #raiseSplit{display:block!important;position:relative!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow:visible!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 body.csp189Limit #raiseHero{display:block!important;position:static!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;margin:0!important;flex:none!important;white-space:normal!important;overflow:visible!important;transform:none!important}
 body.csp189Limit #raiseMenuToggle,body.csp189Limit #raiseMenu{display:none!important}
-</style><style>#raiseMenuOptions button[hidden]{display:none!important}</style><style id="cspVersionStyle">#cspVersionBadge{position:fixed;right:8px;bottom:8px;z-index:2147483000;background:rgba(9,23,32,.84);color:#f5d785;border:1px solid rgba(245,215,133,.55);border-radius:9px;padding:4px 8px;font:600 11px/1.2 system-ui,sans-serif;pointer-events:none;box-shadow:0 2px 8px #0005}@media(max-width:700px){#cspVersionBadge{right:4px;bottom:4px;font-size:10px;padding:3px 6px}}</style><div id="cspVersionBadge" aria-label="Game version 234">Card Shark Pro · v234</div><style id="csp202PortraitSpacing">@media (max-width:700px) and (orientation:portrait){#casinoTable #seatRing .seat.plo5SideLeft{translate:0 0!important}#casinoTable #seatRing .seat.plo5SideRight{translate:0 0!important}}</style><script>
+</style><style>#raiseMenuOptions button[hidden]{display:none!important}</style><style id="cspVersionStyle">#cspVersionBadge{position:fixed;right:8px;bottom:8px;z-index:2147483000;background:rgba(9,23,32,.84);color:#f5d785;border:1px solid rgba(245,215,133,.55);border-radius:9px;padding:4px 8px;font:600 11px/1.2 system-ui,sans-serif;pointer-events:none;box-shadow:0 2px 8px #0005}@media(max-width:700px){#cspVersionBadge{right:4px;bottom:4px;font-size:10px;padding:3px 6px}}</style><div id="cspVersionBadge" aria-label="Game version 235">Card Shark Pro · v235</div><style id="csp202PortraitSpacing">@media (max-width:700px) and (orientation:portrait){#casinoTable #seatRing .seat.plo5SideLeft{translate:0 0!important}#casinoTable #seatRing .seat.plo5SideRight{translate:0 0!important}}</style><script>
 (function(){
 const game=document.getElementById('csp187Game'),seats=document.getElementById('seats');
 if(!game||!seats)return;
@@ -1834,10 +1840,4 @@ game.addEventListener('change',sync);document.addEventListener('click',e=>{if(e.
 @media (orientation:landscape) and (max-height:800px) and (pointer:coarse), (orientation:portrait) and (max-width:800px) and (pointer:coarse){
 #finishTournament.csp231Ready:not([hidden]){position:fixed!important;right:12px!important;bottom:44px!important;z-index:2147483000!important;display:block!important;visibility:visible!important;opacity:1!important;max-width:190px!important;min-height:40px!important;padding:8px 12px!important;background:#e4ad39!important;color:#14241b!important;font-weight:900!important;border:2px solid #fff0ac!important;box-shadow:0 3px 14px #0009!important;pointer-events:auto!important}
 }
-</style><style id="csp233WagerPosition">
-/* Dedicated committed-to-pot badge, anchored to the top of each player profile. */
-#casinoTable #seatRing .seat .streetWager,#casinoTable #seatRing .seat.hero .streetWager{position:absolute!important;top:-13px!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:max-content!important;max-width:calc(100% + 34px)!important;min-width:0!important;padding:3px 7px!important;box-sizing:border-box!important;z-index:155!important;white-space:nowrap!important;pointer-events:none!important;font-size:clamp(10px,1vw,12px)!important;}
-#casinoTable #seatRing .seat .streetWager[hidden]{display:none!important}
-#casinoTable #seatRing .seat .checkBadge{z-index:110!important}
-@media(max-width:720px){#casinoTable #seatRing .seat .streetWager,#casinoTable #seatRing .seat.hero .streetWager{top:-11px!important;padding:2px 5px!important;font-size:10px!important}}
 </style></html>
